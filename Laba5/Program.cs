@@ -51,7 +51,40 @@ namespace Laba5
     }
     class Beak
     {
-        
+        public string BeakShape { get; set; }
+        public string BeakColor { get; set; }
+        public Beak(string shape, string materialColor)
+        {
+            Console.WriteLine("Викликано конструктор Beak.");
+            this.BeakShape = shape;
+            this.BeakColor = materialColor;
+        }
+        public void Food()
+        {
+            Console.WriteLine("Викликано метод Beak.Food().");
+            Console.WriteLine($"Птах харчується, його форма дзьоба - {BeakShape}");
+        }
+        public void Attack()
+        {
+            Console.WriteLine("Викликано метод Beak.Attack().");
+            Console.WriteLine("Птах атакує");
+        }
+        public override bool Equals(object obj)
+        {
+            Console.WriteLine("Викликано метод Beak.Equals().");
+
+            if (obj == null || GetType() != obj.GetType())
+                return false;
+
+            Beak other = (Beak)obj;
+            return BeakShape == other.BeakShape && BeakColor == other.BeakColor;
+        }
+
+        public override int GetHashCode()
+        {
+            Console.WriteLine("Викликано метод Beak.GetHashCode().");
+            return BeakShape.GetHashCode() ^ BeakColor.GetHashCode();
+        }
     }
     class Bird
     {
