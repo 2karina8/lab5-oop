@@ -6,7 +6,54 @@ using System.Threading.Tasks;
 
 namespace Laba5
 {
-    public class Bird
+    class Wings
+    {
+        public double WingSpan { get; set; }
+        public string Color { get; set; }
+
+        public Wings(double WingSpan, string Color)
+        {
+            Console.WriteLine("Викликано конструктор класу Wings.");
+            this.WingSpan = WingSpan;
+            this.Color = Color;
+        }
+        public void Fly ()
+        {
+            Console.WriteLine("Викликано метод Wings.AssistFly().");
+            Console.WriteLine($"Розмах крил при взльоті - {WingSpan} м, птах взлітає");
+        }
+        public void Land ()
+        {
+            Console.WriteLine("Викликано метод Wings.Fly().");
+            Console.WriteLine($"Птах сідає");
+        }
+        public override string ToString()
+        {
+            Console.WriteLine("Викликано метод Wings.ToString().");
+            return $"Крила: розмах = {WingSpan} м, колір = {Color}";
+        }
+        public override bool Equals(object obj)
+        {
+            Console.WriteLine("Викликано метод Wings.Equals().");
+
+            if (obj == null || GetType() != obj.GetType())
+                return false;
+
+            Wings other = (Wings)obj;
+            return WingSpan == other.WingSpan && Color == other.Color;
+        }
+        public override int GetHashCode()
+        {
+            Console.WriteLine("Викликано метод Wings.GetHashCode().");
+            // беремо хеш кожного поля i XOR об’єднуємо
+            return WingSpan.GetHashCode() ^ Color.GetHashCode();
+        }
+    }
+    class Beak
+    {
+        
+    }
+    class Bird
     {
         
     }
