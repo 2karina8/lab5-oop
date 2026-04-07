@@ -21,6 +21,9 @@ namespace Tourist
             this.price = price;
             count++;
         }
+        public string Code => code;
+        public string Name => name;
+        public double Price => price;
         public virtual string GetInfo()
         {
             Console.WriteLine("Викликано метод Tour.GetInfo()");
@@ -36,5 +39,19 @@ namespace Tourist
             return count;
         }
     }
-    
-}
+    class ExcursionTour : Tour
+    {
+        private int locationsCount;
+
+        public ExcursionTour(string code, string name, double price, int locationsCount): base(code, name, price)
+        {
+            Console.WriteLine("Викликано конструктор класу ExcursionTour.");
+            this.locationsCount = locationsCount;
+        }
+        public override string GetInfo()
+        {
+            Console.WriteLine("Викликано метод ExcursionTour.GetInfo().");
+            return base.GetInfo() + $", Кількість локацій: {locationsCount}";
+        }
+    }
+}     
